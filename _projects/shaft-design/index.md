@@ -12,6 +12,10 @@ skills:
   - Bearing Selection
   - Stress Concentration Handling
 main-image: /shaft_design.png
+category: work
+group: Design
+order: 4
+cover: /assets/images/covers/shaft-design.webp
 ---
 
 ## 🛠️ Project Overview

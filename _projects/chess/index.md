@@ -9,6 +9,11 @@ skills:
   - Testing
   - User Interface Design
 main-image: /chess.png
+category: work
+group: Software & Analysis
+order: 6
+cover: /assets/images/covers/chess.webp
+cover-fit: contain
 ---
 
 ## 🛠️ Project Overview

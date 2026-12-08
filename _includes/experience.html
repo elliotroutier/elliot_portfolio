@@ -1,0 +1,33 @@
+<section class="section section-alt" id="experience">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">Experience</p>
+      <h2 class="section-title">Roles and teams.</h2>
+      <p class="section-lead">Leadership, service, industry and student engineering teams.</p>
+    </header>
+
+    <ol class="xp-list reveal">
+      {%- for x in site.data.experience -%}
+        {%- assign linked = nil -%}
+        {%- if x.page -%}
+          {%- assign target = "_projects/" | append: x.page | append: "/index.md" -%}
+          {%- assign linked = site.projects | where: "path", target | first -%}
+        {%- endif -%}
+      <li class="xp-item">
+        {%- if linked %}<a class="xp-row" href="{{ linked.url }}">{% else %}<div class="xp-row">{% endif -%}
+          <span class="xp-mono" style="--tint: {{ x.tint }}" aria-hidden="true">{{ x.monogram }}</span>
+          <span class="xp-main">
+            <span class="xp-top">
+              <span class="xp-role">{{ x.role }}</span>
+              {% if x.when %}<span class="xp-when">{{ x.when }}</span>{% endif %}
+            </span>
+            <span class="xp-org">{{ x.org }}</span>
+            <span class="xp-summary">{% if linked %}{{ linked.description }}{% else %}{{ x.summary }}{% endif %}</span>
+          </span>
+          {% if linked %}<span class="xp-chevron">{% include icon.html name="chevron-right" %}</span>{% endif %}
+        {%- if linked %}</a>{% else %}</div>{% endif -%}
+      </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>

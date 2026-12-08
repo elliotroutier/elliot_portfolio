@@ -10,6 +10,9 @@ skills:
   - Power Efficiency
   - Sustainable Vehicle Design
 main-image: /GBR (2).jpg
+category: experience
+order: 3
+cover: /assets/images/covers/gbr.webp
 ---
 
 ## 🛠️ Project Overview

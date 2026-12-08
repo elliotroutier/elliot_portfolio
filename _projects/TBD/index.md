@@ -9,6 +9,9 @@ skills:
   - Rapid Prototyping
   - DFMA
 main-image: /TBD.jpg
+category: experience
+order: 4
+cover: /assets/images/covers/tbd.webp
 ---
 
 ## 🛠️ Project Overview

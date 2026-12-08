@@ -1,0 +1,45 @@
+{%- comment -%}
+  Work grid. Shows every project with `category: work`, sorted by `order`.
+  The first one is shown as a wide featured card. Filters come from site.work_groups.
+{%- endcomment -%}
+{%- assign work = site.projects | where: "category", "work" | sort: "order" -%}
+<section class="section" id="work">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">Work</p>
+      <h2 class="section-title">Selected projects.</h2>
+      <p class="section-lead">Coursework, design projects and personal builds from my MEng at Bath.</p>
+    </header>
+
+    <div class="segmented reveal" role="tablist" aria-label="Filter projects">
+      <button class="segment is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+      {%- for g in site.work_groups -%}
+      <button class="segment" role="tab" aria-selected="false" data-filter="{{ g | slugify }}">{{ g }}</button>
+      {%- endfor -%}
+    </div>
+
+    <div class="work-grid" data-work-grid>
+      {%- for item in work -%}
+        {%- assign tt = item.title | replace: " -  ", " – " | replace: " - ", " – " | split: " – " -%}
+        {%- if item.cover -%}
+          {%- assign img = item.cover -%}
+        {%- else -%}
+          {%- assign folder = item.path | split: "/" | slice: 0, 2 | join: "/" -%}
+          {%- assign img = "/" | append: folder | append: item['main-image'] -%}
+        {%- endif -%}
+      <a class="card reveal{% if forloop.first %} is-featured{% endif %}" href="{{ item.url }}" data-group="{{ item.group | slugify }}">
+        <div class="card-media{% if item['cover-fit'] == 'contain' %} is-contain{% endif %}">
+          <img src="{{ img }}" alt="" loading="{% if forloop.index < 4 %}eager{% else %}lazy{% endif %}">
+        </div>
+        <div class="card-body">
+          <p class="card-eyebrow">{% if forloop.first %}Latest · {% endif %}{{ item.group }}</p>
+          <h3 class="card-title">{{ tt[0] | strip }}</h3>
+          {% if tt[1] %}<p class="card-subtitle">{{ tt[1] | strip }}</p>{% endif %}
+          <p class="card-text">{{ item.description }}</p>
+          <span class="card-more">Read more{% include icon.html name="chevron-right" %}</span>
+        </div>
+      </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>

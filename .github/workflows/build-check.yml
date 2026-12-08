@@ -1,0 +1,15 @@
+# Builds the site with the same Jekyll setup GitHub Pages uses, so every pull request
+# shows a green tick (or the exact error) before anything goes live.
+name: Build check
+on:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site_check
