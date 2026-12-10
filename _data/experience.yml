@@ -1,0 +1,38 @@
+# Experience timeline on the home page (most recent first).
+# Fields:
+#   role, org, when (optional), monogram (2 letters), tint (CSS colour)
+#   page: folder name in _projects/ — links the row and uses that page's description as the summary
+#   summary: used when there is no page
+
+- role: Team Manager
+  org: Team Bath Autonomous Sailing
+  when: Sep 2026 – Present
+  monogram: TB
+  tint: "#0a84ff"
+  page: TBAS
+
+- role: Platoon Commander, REME · now Army Reservist
+  org: British Army · Placement year
+  when: 2025 – 2026
+  monogram: BA
+  tint: "#5b7a3a"
+  page: army
+
+- role: AI Research & AMR Assembly Intern
+  org: Sherpa Mobile Robotics · Alsace, France
+  when: Summer 2024
+  monogram: SM
+  tint: "#d6338a"
+  page: SMR
+
+- role: Powertrain Engineer
+  org: Green Bath Racing · Shell Eco-marathon
+  monogram: GB
+  tint: "#30a46c"
+  page: GBR
+
+- role: Mechanical Design for UAVs
+  org: Team Bath Drones · IMechE UAS Challenge
+  monogram: TD
+  tint: "#f08c00"
+  page: TBD

@@ -1,18 +1,21 @@
-<!-- SECTION 4: Contact -->
-<section id="contact" class="contact-section" style="text-align: center;">
-  <h2>Contact</h2>
-
-  <p>You can reach me via:</p>
-
-  <p>
-    <span style="display: inline-block; margin: 0.5em;">
-      📧 <strong>Email:</strong> <a href="mailto:er909@bath.ac.uk">er909@bath.ac.uk</a>
-    </span>
-  </p>
-
-  <p>
-    <span style="display: inline-block; margin: 0.5em;">
-      📞 <strong>Phone:</strong> <a href="tel:+447771496663">+44 (0) 7771496663</a>
-    </span>
-  </p>
+<section class="section contact{% if include.compact %} is-compact{% endif %}" id="contact">
+  <div class="container contact-inner reveal">
+    {% if include.compact %}
+    <h2 class="contact-title">Want to know more?</h2>
+    {% else %}
+    <p class="eyebrow">Contact</p>
+    <h2 class="contact-title">Let’s talk.</h2>
+    <p class="section-lead">Whether it’s a role, a project or a question about my work, I’d love to hear from you.</p>
+    {% endif %}
+    <div class="contact-actions">
+      <a class="button" href="mailto:{{ site.email }}">{% include icon.html name="mail" %}Email me</a>
+      <a class="button button-secondary" href="https://www.linkedin.com/in/{{ site.external-links.linkedin }}/" target="_blank" rel="noopener">{% include icon.html name="linkedin" %}LinkedIn</a>
+      <a class="button button-secondary" href="https://github.com/{{ site.external-links.github }}" target="_blank" rel="noopener">{% include icon.html name="github" %}GitHub</a>
+    </div>
+    <p class="contact-meta">
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <span aria-hidden="true">·</span>
+      <a href="tel:{{ site.phone_link }}">{{ site.phone }}</a>
+    </p>
+  </div>
 </section>

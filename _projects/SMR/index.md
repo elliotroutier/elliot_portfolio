@@ -13,6 +13,9 @@ skills:
   - Electrical Assembly
 
 main-image: /sherpa.jpg
+category: experience
+order: 3
+cover: /assets/images/covers/smr.webp
 ---
 
 ---

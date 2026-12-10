@@ -10,6 +10,11 @@ skills:
   - Prototyping
   - Sketching
 main-image: /product_design.png
+category: work
+group: Design
+order: 5
+cover: /assets/images/covers/product-deisgn.webp
+cover-fit: contain
 ---
 
 ## 🛠️ Project Overview

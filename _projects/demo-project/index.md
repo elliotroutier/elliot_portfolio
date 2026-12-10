@@ -13,6 +13,10 @@ skills:
   - DFMEA
   - FTA (Fault Tree Analysis)
 main-image: /machinedesign.png
+category: work
+group: Design
+order: 3
+cover: /assets/images/covers/demo-project.webp
 ---
 
 ## 🛠️ Project Overview

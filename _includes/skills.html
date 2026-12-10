@@ -1,23 +1,18 @@
-<section id="skills" class="skills-section">
-    <h2>Skills</h2>
-        
-    <ul class="skill-categories">
-        {% for skill in site.skills %}
-          <li>
-            <div class="skills-card">
-              <span class="category-label">{{ skill.category}}</span>
-            
-              <ul class="skills-list">
-                {% for skill in skill.tools %}
-                  <li class="skill">
-                    {{ skill }}
-                  </li>
-                {% endfor %}
-                </ul>
-            </div>
-            
-          </li> 
-        {% endfor %}
-      </ul>
-
+<section class="section section-alt" id="skills">
+  <div class="container">
+    <header class="section-head reveal">
+      <p class="eyebrow">Skills</p>
+      <h2 class="section-title">Tools of the trade.</h2>
+    </header>
+    <div class="skill-grid">
+      {%- for group in site.skills %}
+      <div class="skill-card reveal">
+        <h3 class="skill-title">{{ group.category }}</h3>
+        <ul class="tag-list">
+          {%- for tool in group.tools %}<li class="tag">{{ tool }}</li>{% endfor -%}
+        </ul>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
 </section>

@@ -10,6 +10,10 @@ skills:
   - Sensor Calibration
   - Signal Filtering
 main-image: /System.jpg
+category: work
+group: Control & Simulation
+order: 2
+cover: /assets/images/covers/pid.webp
 ---
 
 ## 🛠️ Project Overview

@@ -1,35 +1,69 @@
 ---
 layout: wrapper
 ---
+{%- assign tt = page.title | replace: " -  ", " – " | replace: " - ", " – " | split: " – " -%}
+{%- assign folder = page.path | split: "/" | slice: 0, 2 | join: "/" -%}
+{%- if page.cover -%}
+  {%- assign cover = page.cover -%}
+{%- else -%}
+  {%- assign cover = "/" | append: folder | append: page['main-image'] -%}
+{%- endif -%}
+{%- if page.category == "experience" -%}
+  {%- assign back_url = "/#experience" -%}{%- assign back_label = "Experience" -%}
+  {%- assign eyebrow = "Experience" -%}
+{%- else -%}
+  {%- assign back_url = "/#work" -%}{%- assign back_label = "Work" -%}
+  {%- assign eyebrow = page.group | default: "Project" -%}
+{%- endif -%}
 
-<div class="post-view">
-    <div class="summary">
-        
-       
-        {% assign folder_path = page.path | split: "/" | slice: 0, 2 | join: "/" %}
-        {% assign image_path = "/" | append: folder_path | append: page['main-image'] %}       
-        <img src="{{ image_path }}" alt="{{ page.title }} image">
-        
-        <div class="title-header">
-            <h1>{{page.title}}</h1>
-        </div>
-        
-        <div class="project-description">
-            <h2>Project Overview</h2>
-            <p>{{ page.description }}</p>
-        </div>
-        <div class="skills-card">
-            <h2>Skills Used</h2> 
-            <div class="skills-list">
-                {% for skill in page.skills %}
-                <span class="skill">{{ skill }}</span>    
-                {% endfor %}
-            </div>
-        </div>
-    </div>
-      
-    <div class="content">
-        {{content}}
-    </div>
-</div>
+<article class="project">
+  <header class="project-head container">
+    <a class="back-link" href="{{ back_url }}">{% include icon.html name="chevron-left" %}{{ back_label }}</a>
+    <p class="eyebrow">{{ eyebrow }}</p>
+    <h1 class="project-title">{{ tt[0] | strip }}</h1>
+    {% if tt[1] %}<p class="project-subtitle">{{ tt[1] | strip }}</p>{% endif %}
+    <p class="project-lede">{{ page.description }}</p>
+    {% if page.skills %}
+    <ul class="tag-list" aria-label="Skills used">
+      {% for skill in page.skills %}<li class="tag">{{ skill }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </header>
 
+  <figure class="project-cover container-wide{% if page['cover-fit'] == 'contain' %} is-contain{% endif %}">
+    <img src="{{ cover }}" alt="{{ tt[0] | strip }}" fetchpriority="high"{% if page['cover-position'] %} style="object-position: {{ page['cover-position'] }}"{% endif %}>
+  </figure>
+
+  <div class="prose container-prose">
+    {{ content }}
+  </div>
+
+  {%- assign siblings = site.projects | where: "category", page.category | sort: "order" -%}
+  {%- for p in siblings -%}
+    {%- if p.url == page.url -%}
+      {%- assign prev_i = forloop.index0 | minus: 1 -%}
+      {%- assign next_i = forloop.index0 | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign last_i = siblings.size | minus: 1 -%}
+  {%- if prev_i < 0 -%}{%- assign prev_i = last_i -%}{%- endif -%}
+  {%- if next_i > last_i -%}{%- assign next_i = 0 -%}{%- endif -%}
+  {%- if siblings.size > 1 -%}
+  {%- assign prev = siblings[prev_i] -%}
+  {%- assign next = siblings[next_i] -%}
+  {%- assign prev_t = prev.title | replace: " -  ", " – " | replace: " - ", " – " | split: " – " | first -%}
+  {%- assign next_t = next.title | replace: " -  ", " – " | replace: " - ", " – " | split: " – " | first -%}
+  <nav class="pager container" aria-label="More {{ back_label | downcase }}">
+    <a class="pager-link" href="{{ prev.url }}">
+      <span class="pager-label">{% include icon.html name="chevron-left" %}Previous</span>
+      <span class="pager-title">{{ prev_t | strip }}</span>
+    </a>
+    <a class="pager-link is-next" href="{{ next.url }}">
+      <span class="pager-label">Next{% include icon.html name="chevron-right" %}</span>
+      <span class="pager-title">{{ next_t | strip }}</span>
+    </a>
+  </nav>
+  {%- endif -%}
+</article>
+
+{% include contact.html compact=true %}

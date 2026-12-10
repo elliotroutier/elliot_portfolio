@@ -8,6 +8,11 @@ skills:
   - Error Analysis
   - Scientific Referencing
 main-image: /data.png
+category: work
+group: Software & Analysis
+order: 7
+cover: /assets/images/covers/lab-reports.webp
+cover-fit: contain
 ---
 
 ## 🧠 Objectives

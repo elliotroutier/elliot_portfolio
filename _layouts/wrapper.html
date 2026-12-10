@@ -1,46 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {%- assign clean_title = page.title | replace: " -  ", " – " | replace: " - ", " – " | split: " – " | first -%}
+  {%- if page.title and page.layout == "post" -%}
+    {%- assign full_title = clean_title | append: " · " | append: site.name -%}
+  {%- elsif page.title -%}
+    {%- assign full_title = page.title | append: " · " | append: site.name -%}
+  {%- else -%}
+    {%- assign full_title = site.name | append: " · Engineering Portfolio" -%}
+  {%- endif -%}
+  {%- assign meta_desc = page.description | default: site.meta_description | strip_html | normalize_whitespace | truncate: 200 -%}
+  {%- if page.cover -%}{%- assign og_image = page.cover -%}{%- else -%}{%- assign og_image = "/assets/images/profile-image/elliot.jpg" -%}{%- endif -%}
+  <title>{{ full_title }}</title>
+  <meta name="description" content="{{ meta_desc | escape }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
 
-    <!-- Meta Description for SEO and Previews -->
-    <meta name="description" content="Elliot Routier's Engineering Portfolio – Mechanical Engineering student at the University of Bath. Projects in drone design, embedded systems, CAD, and sustainable engineering.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ full_title | escape }}">
+  <meta property="og:description" content="{{ meta_desc | escape }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
+  <meta property="og:image" content="{{ site.url }}{{ og_image }}">
+  <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Open Graph Meta Tags for Link Previews -->
-    <meta property="og:title" content="Elliot Routier's Portfolio">
-    <meta property="og:description" content="Explore my engineering work in drone systems, racecar electronics, and embedded design – built as part of my MEng at the University of Bath.">
-    <meta property="og:url" content="https://elliotroutier.co.uk">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="https://elliotroutier.co.uk/assets/images/profile-image/elliot.jpg">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 
-    <!-- Twitter Card Meta Tags -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Elliot Routier's Portfolio">
-    <meta name="twitter:description" content="Projects in mechanical engineering, CAD, drones, and microcontrollers – by a Bath MEng student.">
-    <meta name="twitter:image" content="https://elliotroutier.co.uk/assets/images/profile-image/elliot.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/styles.css?v=2">
 
-    <!-- Fonts and Icons -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="/css/styles.css">
-    <link rel="stylesheet" href="/css/syntax.css">
-
-    <!-- JavaScript -->
-    <script src="{{ '/assets/js/script.js' | relative_url }}"></script>
-
-    <title>{{ site.title }}</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="/assets/js/script.js?v=2" defer></script>
 </head>
 <body>
-    <!-- NAVBAR -->
-    {% include navbar.html %}
-
-    <div class="page">{{ content }}</div>
-
-    {% include footer.html %}
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include nav.html %}
+  <main id="main">
+    {{ content }}
+  </main>
+  {% include footer.html %}
 </body>
 </html>
