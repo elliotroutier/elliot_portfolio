@@ -546,3 +546,7 @@ a.xp-row:hover .xp-chevron .icon { transform: translateX(2px); color: var(--text
 @media (prefers-color-scheme: dark) {
   .xp-mono { color: color-mix(in srgb, var(--tint) 65%, white); background: color-mix(in srgb, var(--tint) 24%, transparent); }
 }
+
+/* Photos in newer pages: no diagram frame */
+.prose figure.photo img { padding: 0; box-shadow: none; background: none; }
+.prose figure.photo.portrait img { width: auto; max-width: 100%; max-height: 720px; margin: 0 auto; }

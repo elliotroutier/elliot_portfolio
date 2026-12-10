@@ -11,13 +11,12 @@
   tint: "#0a84ff"
   page: TBAS
 
-- role: Placement Year & Army Reservist
-  org: British Army
+- role: Platoon Commander, REME · now Army Reservist
+  org: British Army · Placement year
+  when: 2025 – 2026
   monogram: BA
   tint: "#5b7a3a"
-  summary: >-
-    Completed a placement year with the British Army, and continue to serve the nation as an Army
-    Reservist.
+  page: army
 
 - role: AI Research & AMR Assembly Intern
   org: Sherpa Mobile Robotics · Alsace, France

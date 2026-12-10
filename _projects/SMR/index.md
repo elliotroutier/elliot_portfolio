@@ -14,7 +14,7 @@ skills:
 
 main-image: /sherpa.jpg
 category: experience
-order: 2
+order: 3
 cover: /assets/images/covers/smr.webp
 ---
 

@@ -10,7 +10,8 @@ skills:
   - Communication
 category: experience
 order: 1
-cover: /assets/images/covers/tbas.svg
+cover: /assets/images/covers/tbas.webp
+cover-position: 50% 30%
 ---
 
 ## 🛠️ Project Overview

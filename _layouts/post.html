@@ -31,7 +31,7 @@ layout: wrapper
   </header>
 
   <figure class="project-cover container-wide{% if page['cover-fit'] == 'contain' %} is-contain{% endif %}">
-    <img src="{{ cover }}" alt="{{ tt[0] | strip }}" fetchpriority="high">
+    <img src="{{ cover }}" alt="{{ tt[0] | strip }}" fetchpriority="high"{% if page['cover-position'] %} style="object-position: {{ page['cover-position'] }}"{% endif %}>
   </figure>
 
   <div class="prose container-prose">
