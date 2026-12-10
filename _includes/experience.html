@@ -1,33 +1,45 @@
-<section class="section section-alt" id="experience">
+{%- comment -%}
+  Experience cards (data: _data/experience.yml). The first two are shown large.
+{%- endcomment -%}
+<section class="section" id="experience">
   <div class="container">
     <header class="section-head reveal">
       <p class="eyebrow">Experience</p>
-      <h2 class="section-title">Roles and teams.</h2>
-      <p class="section-lead">Leadership, service, industry and student engineering teams.</p>
+      <h2 class="section-title">Leading people. Building things.</h2>
+      <p class="section-lead">From commanding a platoon in the British Army to running a student team aiming to sail across the Atlantic.</p>
     </header>
 
-    <ol class="xp-list reveal">
-      {%- for x in site.data.experience -%}
-        {%- assign linked = nil -%}
-        {%- if x.page -%}
-          {%- assign target = "_projects/" | append: x.page | append: "/index.md" -%}
-          {%- assign linked = site.projects | where: "path", target | first -%}
-        {%- endif -%}
-      <li class="xp-item">
-        {%- if linked %}<a class="xp-row" href="{{ linked.url }}">{% else %}<div class="xp-row">{% endif -%}
-          <span class="xp-mono" style="--tint: {{ x.tint }}" aria-hidden="true">{{ x.monogram }}</span>
-          <span class="xp-main">
-            <span class="xp-top">
-              <span class="xp-role">{{ x.role }}</span>
-              {% if x.when %}<span class="xp-when">{{ x.when }}</span>{% endif %}
-            </span>
-            <span class="xp-org">{{ x.org }}</span>
-            <span class="xp-summary">{% if linked %}{{ linked.description }}{% else %}{{ x.summary }}{% endif %}</span>
-          </span>
-          {% if linked %}<span class="xp-chevron">{% include icon.html name="chevron-right" %}</span>{% endif %}
-        {%- if linked %}</a>{% else %}</div>{% endif -%}
-      </li>
+    <div class="segmented reveal" role="tablist" aria-label="Filter experience">
+      <button class="segment is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+      {%- for g in site.experience_groups -%}
+      <button class="segment" role="tab" aria-selected="false" data-filter="{{ g | slugify }}">{{ g }}</button>
       {%- endfor -%}
-    </ol>
+    </div>
+
+    <div class="xp-grid" data-filter-grid>
+      {%- for x in site.data.experience -%}
+        {%- assign target = "_projects/" | append: x.page | append: "/index.md" -%}
+        {%- assign linked = site.projects | where: "path", target | first -%}
+        {%- if linked.cover -%}
+          {%- assign img = linked.cover -%}
+        {%- else -%}
+          {%- assign folder = linked.path | split: "/" | slice: 0, 2 | join: "/" -%}
+          {%- assign img = "/" | append: folder | append: linked['main-image'] -%}
+        {%- endif -%}
+      <a class="card xp-card reveal{% if forloop.index < 3 %} is-large{% endif %}" href="{{ linked.url }}" data-group="{{ x.group | slugify }}">
+        <div class="card-media">
+          <img src="{{ img }}" alt="" loading="{% if forloop.index < 3 %}eager{% else %}lazy{% endif %}"{% if x['image-position'] %} style="object-position: {{ x['image-position'] }}"{% endif %}>
+          {% if x.when contains "Present" %}<span class="card-badge">Current</span>{% endif %}
+        </div>
+        <div class="card-body">
+          <p class="card-eyebrow">{{ x.when }}</p>
+          <h3 class="card-title">{{ x.org }}</h3>
+          <p class="card-subtitle">{{ x.role }}</p>
+          <p class="card-text">{{ linked.description }}</p>
+          <span class="card-more">Read more{% include icon.html name="chevron-right" %}</span>
+        </div>
+      </a>
+      {%- endfor -%}
+    </div>
   </div>
 </section>

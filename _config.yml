@@ -50,6 +50,13 @@ external-links:
   linkedin: elliot-routier
   github: elliotroutier
 
+# Experience filters (must match `group` in _data/experience.yml) -------------------------------------
+
+experience_groups:
+  - Leadership
+  - Industry
+  - Engineering Teams
+
 # Work filters (must match the `group` front matter on each project) ---------------------------------
 
 work_groups:

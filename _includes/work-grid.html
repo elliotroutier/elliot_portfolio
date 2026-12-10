@@ -3,7 +3,7 @@
   The first one is shown as a wide featured card. Filters come from site.work_groups.
 {%- endcomment -%}
 {%- assign work = site.projects | where: "category", "work" | sort: "order" -%}
-<section class="section" id="work">
+<section class="section section-alt" id="work">
   <div class="container">
     <header class="section-head reveal">
       <p class="eyebrow">Work</p>
@@ -18,7 +18,7 @@
       {%- endfor -%}
     </div>
 
-    <div class="work-grid" data-work-grid>
+    <div class="work-grid" data-filter-grid>
       {%- for item in work -%}
         {%- assign tt = item.title | replace: " -  ", " – " | replace: " - ", " – " | split: " – " -%}
         {%- if item.cover -%}

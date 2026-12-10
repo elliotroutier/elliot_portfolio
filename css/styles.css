@@ -550,3 +550,45 @@ a.xp-row:hover .xp-chevron .icon { transform: translateX(2px); color: var(--text
 /* Photos in newer pages: no diagram frame */
 .prose figure.photo img { padding: 0; box-shadow: none; background: none; }
 .prose figure.photo.portrait img { width: auto; max-width: 100%; max-height: 720px; margin: 0 auto; }
+
+/* ---------- Experience cards ---------- */
+.section-alt .card { background: var(--surface); box-shadow: var(--shadow-sm); }
+.section-alt .card:hover { box-shadow: var(--shadow-lg); }
+
+.xp-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; }
+.xp-card { grid-column: span 2; }
+.xp-card.is-large { grid-column: span 3; }
+.xp-card .card-media { position: relative; aspect-ratio: 4 / 3; }
+.xp-card.is-large .card-media { aspect-ratio: 16 / 11; }
+.xp-card .card-eyebrow { font-variant-numeric: tabular-nums; }
+.xp-card.is-large .card-title { font-size: clamp(28px, 2.8vw, 34px); }
+.xp-card.is-large .card-subtitle { font-size: 19px; }
+.xp-card.is-large .card-text { font-size: 16px; }
+.xp-card .card-media::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,.18));
+  opacity: 0; transition: opacity .45s var(--ease);
+}
+.xp-card:hover .card-media::after { opacity: 1; }
+.card-badge {
+  position: absolute; top: 16px; left: 16px; z-index: 1;
+  padding: 5px 11px; border-radius: 980px;
+  background: rgba(255,255,255,.82); color: #1d1d1f;
+  -webkit-backdrop-filter: saturate(180%) blur(14px); backdrop-filter: saturate(180%) blur(14px);
+  font-size: 12px; font-weight: 600; letter-spacing: -0.005em;
+}
+.card-badge::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #30d158; vertical-align: 1px; }
+.xp-grid.is-filtered .xp-card { grid-column: span 3; }
+
+@media (max-width: 900px) {
+  .xp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xp-card, .xp-card.is-large, .xp-grid.is-filtered .xp-card { grid-column: span 1; }
+  .xp-card.is-large:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 680px) {
+  .xp-grid { grid-template-columns: 1fr; gap: 18px; }
+  .xp-card.is-large:first-child { grid-column: auto; }
+}
+.section-alt .segmented { background: #e8e8ed; }
+@media (prefers-color-scheme: dark) { .section-alt .segmented { background: #1c1c1e; } }
+@media (max-width: 600px) { .section-alt .segmented { background: none; } .section-alt .segment { background: var(--surface); } .section-alt .segment.is-active { background: var(--text); } }

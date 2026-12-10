@@ -47,10 +47,11 @@
   }
 
   // ---- Work filters ----
-  var grid = document.querySelector('[data-work-grid]');
-  var segments = document.querySelectorAll('.segment');
-  segments.forEach(function (btn) {
+  document.querySelectorAll('.segment').forEach(function (btn) {
     btn.addEventListener('click', function () {
+      var section = btn.closest('section');
+      var grid = section && section.querySelector('[data-filter-grid]');
+      var segments = btn.parentNode.querySelectorAll('.segment');
       var filter = btn.getAttribute('data-filter');
       segments.forEach(function (s) {
         var active = s === btn;
