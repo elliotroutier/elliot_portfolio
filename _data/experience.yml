@@ -1,38 +1,38 @@
-# Experience timeline on the home page (most recent first).
+# Experience cards on the home page (shown first, most important first).
 # Fields:
-#   role, org, when (optional), monogram (2 letters), tint (CSS colour)
-#   page: folder name in _projects/ — links the row and uses that page's description as the summary
-#   summary: used when there is no page
+#   role, org, when (optional)
+#   group: filter tab — must match one of site.experience_groups in _config.yml
+#   page: folder name in _projects/ — the card links there and uses that page's description and cover image
+#   image-position (optional): CSS object-position for the card photo, e.g. "50% 30%"
+# The first two cards are shown large.
 
 - role: Team Manager
   org: Team Bath Autonomous Sailing
   when: Sep 2026 – Present
-  monogram: TB
-  tint: "#0a84ff"
+  group: Leadership
   page: TBAS
+  image-position: 50% 28%
 
 - role: Platoon Commander, REME · now Army Reservist
-  org: British Army · Placement year
-  when: 2025 – 2026
-  monogram: BA
-  tint: "#5b7a3a"
+  org: British Army
+  when: 2025 – 2026 · Placement year
+  group: Leadership
   page: army
 
 - role: AI Research & AMR Assembly Intern
-  org: Sherpa Mobile Robotics · Alsace, France
-  when: Summer 2024
-  monogram: SM
-  tint: "#d6338a"
+  org: Sherpa Mobile Robotics
+  when: Summer 2024 · Alsace, France
+  group: Industry
   page: SMR
 
 - role: Powertrain Engineer
-  org: Green Bath Racing · Shell Eco-marathon
-  monogram: GB
-  tint: "#30a46c"
+  org: Green Bath Racing
+  when: Shell Eco-marathon
+  group: Engineering Teams
   page: GBR
 
 - role: Mechanical Design for UAVs
-  org: Team Bath Drones · IMechE UAS Challenge
-  monogram: TD
-  tint: "#f08c00"
+  org: Team Bath Drones
+  when: IMechE UAS Challenge
+  group: Engineering Teams
   page: TBD
